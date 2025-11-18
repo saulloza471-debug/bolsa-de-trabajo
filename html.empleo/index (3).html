@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolsa de Empleo Cuautitlán</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a2c6d9d0e2.js" crossorigin="anonymous"></script>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(120deg, #4b0012, #800020);
+        color: white;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+    }
+
+    /* Encabezado superior */
+    .top-bar {
+        background: #5b0017;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 40px;
+        font-weight: 600;
+        font-size: 1.1em;
+        letter-spacing: 0.5px;
+    }
+
+    .top-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .top-left img {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+    }
+
+    /* Navbar */
+    .navbar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background: rgba(75, 0, 18, 0.95);
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        padding: 15px;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+    }
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        padding: 8px 16px;
+        border-radius: 8px;
+    }
+    .navbar a:hover, .navbar a.active {
+        background: #a30234;
+        color: white;
+    }
+
+    /* Secciones */
+    section {
+        max-width: 1100px;
+        margin: 60px auto;
+        background: #5b0017;
+        border-radius: 20px;
+        padding: 50px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        animation: fadeIn 0.6s ease forwards;
+        color: white;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #ffffff;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    h1::after, h2::after {
+        content: "";
+        display: block;
+        width: 120px;
+        height: 4px;
+        background: linear-gradient(to right, #ff3366, #c30045);
+        margin: 10px auto;
+        border-radius: 2px;
+    }
+
+    p.subtitle {
+        text-align: center;
+        color: #fdfdfd;
+        font-size: 1.2em;
+        margin-bottom: 35px;
+    }
+
+    /* Botón */
+    .btn {
+        display: inline-block;
+        background: linear-gradient(to right, #b3003b, #7a0026);
+        color: white;
+        padding: 14px 40px;
+        font-size: 1.1em;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+    .btn:hover {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 12px 25px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Empleos */
+    .job-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    .job-card {
+        background: #6e0020;
+        border-radius: 15px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        color: white;
+    }
+    .job-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 30px rgba(255, 255, 255, 0.2);
+    }
+    .job-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    .job-info {
+        padding: 20px;
+    }
+    .job-info h3 {
+        color: #ffcccc;
+        font-size: 1.3em;
+        margin-bottom: 10px;
+    }
+    .job-info p {
+        color: #f4f4f4;
+        margin-bottom: 8px;
+        line-height: 1.6;
+    }
+    .job-info strong { color: #ffb3b3; }
+
+    /* Qué ofrecemos */
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 30px;
+    }
+    ul li {
+        font-size: 1.1em;
+        margin-bottom: 15px;
+        padding-left: 30px;
+        position: relative;
+    }
+    ul li::before {
+        content: "\f00c";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        color: #ff99b3;
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: #f0bfc6;
+        font-size: 0.9em;
+        background: #4b0012;
+        margin-top: 50px;
+    }
+
+    footer img {
+        width: 60px;
+        height: auto;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Encabezado superior con escudo visible -->
+<div class="top-bar">
+    <div class="top-left">
+       
+        <span>Cuautitlán</span>
+    </div>
+    <span>Desarrollo Económico</span>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a href="#inicio" class="active">Inicio</a>
+    <a href="#empleos">Empleos</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#ofrecemos">Qué Ofrecemos</a>
+</nav>
+
+<!-- Inicio -->
+<section id="inicio">
+    <h1>Ven y busca tu empleo con nosotros</h1>
+    <p class="subtitle">Encuentra oportunidades laborales en la mejor ubicación de Cuautitlán y en sus alrededores</p>
+    <div style="text-align:center;">
+        <a href="#empleos" class="btn">Ver empleos disponibles</a>
+    </div>
+</section>
+
+<!-- Empleos -->
+<section id="empleos">
+    <h2>Empleos Disponibles</h2>
+    <div class="job-list">
+        <div class="job-card">
+            <img src="https://todoempleos.mx/wp-content/uploads/2022/09/ayudante-general-movil.png" alt="Ayudante General">
+            <div class="job-info">
+                <h3>Ayudante General</h3>
+                <p><strong>Ubicación:</strong> Filiberto Gómez No. 24, Col. La Romita, Cuautitlán</p>
+                <p>Apoyar en tareas de producción, carga y descarga. Trabajo en equipo y actitud positiva.</p>
+            </div>
+        </div>
+        <div class="job-card">
+            <img src="https://www.transmex.com.mx/images_for_media/SEL%20(2)%20(1)%20(1)%20(1)%20(1)_thumbnail.png" alt="Operador de Tractocamión">
+            <div class="job-info">
+                <h3>Operador de Tractocamión</h3>
+                <p><strong>Ubicación:</strong> Filiberto Gómez No. 24, Col. La Romita</p>
+                <p>Conduce unidades de carga. Licencia federal tipo “B” o “E” vigente.</p>
+            </div>
+        </div>
+        <div class="job-card">
+            <img src="https://static.treslineas.com.ar/foto/nota-1710101-cartoneras-argentinas-trabajo-indispensable-reciclado-cuidado-ambiente-1059679.jpg" alt="Ayudante de Cartonero">
+            <div class="job-info">
+                <h3>Ayudante de Cartonero</h3>
+                <p><strong>Ubicación:</strong> Cuautitlán, Estado de México</p>
+                <p>Recolectar y clasificar material reciclable. Trabajo físico y responsable.</p>
+            </div>
+        </div>
+        <div class="job-card">
+            <img src="https://ofertasdeempleos.net/wp-content/uploads/2022/09/AUXILIAR-DE-ALMACEN.jpg" alt="Auxiliar de Almacén">
+            <div class="job-info">
+                <h3>Auxiliar de Almacén</h3>
+                <p><strong>Ubicación:</strong> Filiberto Gómez No. 24, Col. La Romita</p>
+                <p>Apoyar en almacenamiento, control de materiales y productos.</p>
+            </div>
+        </div>
+  <div class="job-card">
+            <img src="https://cypes.grupoeurohispana.com/img/profesion/819/recurso-principal-276112211.webp" alt="Mecanico textil">
+            <div class="job-info">
+                <h3>Mecanico textil</h3>
+                <p><strong>Ubicación:</strong> Filiberto Gómez No. 24, Col. La Romita</p>
+                <p>responsable del mantenimiento preventivo y correctivo de las máquinas utilizadas en los procesos de tejido, hilado, urdido o confección. Su función principal es garantizar el buen funcionamiento del equipo para asegurar la calidad y continuidad en la producción textil..</p>
+            </div>
+        </div>
+<div class="job-card">
+            <img src="https://www.tecnolimp.com.mx/wp-content/uploads/2018/10/iconos_servicios_ayudantes-300x169.png" alt="Ayudante General de Inyeccion">
+            <div class="job-info">
+                <h3>Ayudante General de Inyeccion</h3>
+                <p><strong>Ubicación:</strong> Filiberto Gómez No. 24, Col. La Romita</p>
+                <p>Su objetivo es garantizar el correcto flujo de materiales, mantener el área limpia y apoyar en el control de calidad de las piezas producidas..</p>
+</div>
+        </div>
+        <div class="job-card">
+            <img src="https://cdn.careeronestop.org/OccVids/OccupationVideos/51-5112.00.jpg" alt="Ayudante General de Impresion">
+            <div class="job-info">
+                <h3>Ayudante General de Impresion</h3>
+                <p><strong>Ubicación:</strong> Filiberto Gómez No. 24, Col. La Romita</p>
+                <p>colaborando con los operadores para asegurar la correcta producción de materiales impresos. Su función principal es mantener el flujo continuo de trabajo, garantizar la calidad visual de los productos y mantener en óptimas condiciones el área de impresión.</p>
+</div>
+        </div>
+        <div class="job-card">
+            <img src="https://micarrerauniversitaria.com/wp-content/uploads/2018/02/refrigeracion2.jpg" alt="Tecnico en Refrigeracion">
+            <div class="job-info">
+                <h3>Tecnico en Refrigeracion</h3>
+                <p><strong>Ubicación:</strong> Filiberto Gómez No. 24, Col. La Romita</p>
+                <p>la instalación, mantenimiento preventivo y correctivo de sistemas de refrigeración y aire acondicionado. Su labor garantiza el funcionamiento eficiente de los equipos, asegurando condiciones óptimas de temperatura y operación en las instalaciones.</p>
+</div>
+</div>
+<div class="job-card">
+            <img src="https://moldblade.com/wp-content/uploads/2022/06/Moldblade-Mantenimiento-preventivo-de-moldes-de-inyeccion-de-plastico.png" alt="Tecnico en Molde">
+            <div class="job-info">
+                <h3>Tecnico en Molde </h3>
+                <p><strong>Ubicación:</strong> Filiberto Gómez No. 24, Col. La Romita</p>
+                <p>apoya en el proceso de producción de piezas mediante moldes, asegurando que los materiales se trabajen correctamente y que el producto final cumpla con los estándares de calidad.</p>
+</div>
+</div>
+</section>
+
+<!-- Ubicación -->
+<section id="ubicacion">
+    <h2>Ubicación</h2>
+    <p class="subtitle">Encuéntranos fácilmente en Google Maps</p>
+    <div style="text-align:center;">
+        <a href="https://maps.app.goo.gl/HUcnYXnU8ZSqLPB59" 
+           target="_blank" 
+           class="btn">
+           <i class="fas fa-map-marker-alt"></i> Abrir en Google Maps
+        </a>
+    </div>
+</section>
+
+<!-- Qué Ofrecemos -->
+<section id="ofrecemos">
+    <h2>Qué Ofrecemos</h2>
+    <ul>
+        <li>La Bolsa de Trabajo Cuautitlán, a través de la Dirección de Desarrollo Económico, tiene como objetivo fortalecer la vinculación entre los buscadores de empleo y las empresas del municipio.
+
+Ofrecemos un servicio gratuito y accesible para todas las personas que buscan una oportunidad laboral, brindando asesoría personalizada para la elaboración de currículums, orientación vocacional, y apoyo en el proceso de búsqueda de empleo.
+
+Además, organizamos ferias de empleo, capacitaciones y talleres dirigidos a mejorar las habilidades laborales de los ciudadanos, con el fin de aumentar sus posibilidades de colocación.
+
+Para las empresas, proporcionamos un espacio donde pueden publicar vacantes, recibir apoyo en procesos de reclutamiento y selección, y acceder a una base de datos de candidatos locales, fomentando así la generación de empleo dentro del municipio.
+
+En Cuautitlán, trabajamos día a día para impulsar el desarrollo económico y laboral de nuestra comunidad, creando puentes entre el talento y las oportunidades..</li>
+        
+    </ul>
+</section>
+
+<footer>
+    © 2025 Bolsa de Empleo Cuautitlán — Dirección de Desarrollo Económico
+    <br>
+   
+
+</body>
+</html>
